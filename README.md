@@ -1,0 +1,1 @@
+Here you have a working bridge with your Quest 3 plugged into your computer, it can use your right touch controller as a Wii-like experience, press the thumbstick in to recenter. I did this primarily for railgun games like housen of the dead overkill
