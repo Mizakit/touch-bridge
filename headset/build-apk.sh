@@ -8,10 +8,9 @@ cd "$(dirname "$0")"
 export ANDROID_SDK_ROOT
 [ -f local.properties ] || printf 'sdk.dir=%s\n' "$ANDROID_SDK_ROOT" > local.properties
 
-# Same loader bytes the game host links: copy the arm64 loader it already staged.
-OUT=app/src/main/jniLibs/arm64-v8a
-mkdir -p "$OUT"
-cp ../../opencnc3d/quest/app/src/main/jniLibs/arm64-v8a/libopenxr_loader.so "$OUT/"
+# The OpenXR loader is committed under jniLibs, so a clone builds on its own.
+[ -f app/src/main/jniLibs/arm64-v8a/libopenxr_loader.so ] ||
+    { echo "missing app/src/main/jniLibs/arm64-v8a/libopenxr_loader.so" >&2; exit 1; }
 
 # The HIGHEST cached distribution, by version (a directory listing sorts by hash).
 GRADLE=$(ls -d "$HOME"/.gradle/wrapper/dists/gradle-*-bin/*/gradle-*/bin/gradle 2>/dev/null \

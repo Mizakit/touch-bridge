@@ -1,16 +1,13 @@
 # TouchBridge, headset side: one native library, no Java, NativeActivity + the glue.
 #
-# It links the OpenXR loader the same way the game host does (the Khronos AAR's arm64
-# libopenxr_loader.so, staged into jniLibs by build-apk.sh) so the shipped loader and the
-# linked one are the same file, and it borrows only the OpenXR headers from the game repo.
+# It links the OpenXR loader committed under jniLibs (the Khronos AAR's arm64
+# libopenxr_loader.so) and compiles against the Khronos OpenXR headers kept in
+# headset/third_party, so the headset app builds from this repo alone.
 cmake_minimum_required(VERSION 3.22)
 project(touchbridge C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
-# touch-bridge/headset/app/src/main/cpp -> the workspace root
-set(WORKSPACE "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../..")
 
 add_library(native_app_glue STATIC
     "${ANDROID_NDK}/sources/android/native_app_glue/android_native_app_glue.c")
@@ -19,7 +16,7 @@ target_include_directories(native_app_glue PUBLIC
 
 add_library(touchbridge SHARED touch_bridge.cpp)
 target_include_directories(touchbridge PRIVATE
-    "${WORKSPACE}/opencnc3d/third_party/openxr/include")
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../../../third_party/openxr/include")
 
 # openxr_platform.h declares nothing without these: the Android loader-init struct, the
 # GLES graphics binding and the swapchain image type all live behind them.
