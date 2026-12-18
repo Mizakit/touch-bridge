@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  TouchBridge on the headset: a plain NativeActivity with no Java, like the game host.
+  com.oculus.intent.category.VR launches it as a VR app; without it the headset opens a
+  flat 2D panel and no OpenXR session can be created, so the controllers are never read.
+  INTERNET is for the loopback socket only (adb reverse maps it to the PC).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature android:name="android.hardware.vr.headtracking"
+                  android:version="1"
+                  android:required="true" />
+    <uses-feature android:name="org.khronos.openxr.OpenXR"
+                  android:version="1"
+                  android:required="true" />
+
+    <uses-permission android:name="org.khronos.openxr.permission.OPENXR" />
+    <uses-permission android:name="org.khronos.openxr.permission.OPENXR_SYSTEM" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application android:label="TouchBridge"
+                 android:hasCode="false"
+                 android:allowBackup="false"
+                 android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+
+        <meta-data android:name="com.oculus.supportedDevices"
+                   android:value="quest|quest2|questpro|quest3" />
+        <meta-data android:name="com.oculus.vr.focusaware"
+                   android:value="true" />
+
+        <activity android:name="android.app.NativeActivity"
+                  android:exported="true"
+                  android:launchMode="singleTask"
+                  android:screenOrientation="landscape"
+                  android:resizeableActivity="false"
+                  android:excludeFromRecents="true"
+                  android:configChanges="orientation|keyboardHidden|screenSize|screenLayout|uiMode|density">
+
+            <!-- the name of the shared object CMake builds, minus the lib/ and .so -->
+            <meta-data android:name="android.app.lib_name"
+                       android:value="touchbridge" />
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="com.oculus.intent.category.VR" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

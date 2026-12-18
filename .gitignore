@@ -1,0 +1,8 @@
+# Build output and files that belong to one machine only.
+.gradle/
+build/
+.cxx/
+local.properties
+__pycache__/
+*.pyc
+*.log

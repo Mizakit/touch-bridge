@@ -1,0 +1,3 @@
+# cmd.exe wants CRLF in batch files; POSIX sh wants LF in shell scripts.
+*.bat text eol=crlf
+*.sh text eol=lf
